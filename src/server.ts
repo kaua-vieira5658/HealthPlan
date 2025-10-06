@@ -2,9 +2,7 @@ import Fastify from "fastify";
 import fastifyCors from "@fastify/cors";
 import { planRoutes } from "./routes/plan";
 
-const app = Fastify({
-  logger: true,
-});
+const app = Fastify();
 
 app.register(fastifyCors);
 app.register(planRoutes);

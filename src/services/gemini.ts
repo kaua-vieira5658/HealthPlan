@@ -1,12 +1,28 @@
 import { GoogleGenAI } from "@google/genai";
+import {
+  buildSystemPrompt,
+  buildUserPrompt,
+  buildDocsSystemPrompt,
+} from "./prompt";
+import type { DietPlanRequest } from "../types";
+import * as fs from "fs";
 
-// The client gets the API key from the environment variable `GEMINI_API_KEY`.
 const ai = new GoogleGenAI({});
 
-export async function test() {
-  const response = await ai.models.generateContent({
+// Função específica para gerar o plano de dieta
+export async function generateDietPlan(input: DietPlanRequest) {
+  const guidelines = fs.readFileSync("knowledge/guidelines.md", "utf-8");
+
+  const response = await ai.models.generateContentStream({
     model: "gemini-2.5-flash",
-    contents: "me conte a breve historia de Pedro, o apostolo",
+    config: {
+      systemInstruction: buildSystemPrompt(),
+      temperature: 0.6,
+    },
+    contents: buildUserPrompt(input),
   });
-  console.log(response.text);
+
+  for await (const chunk of response) {
+    console.log(chunk.text);
+  }
 }
