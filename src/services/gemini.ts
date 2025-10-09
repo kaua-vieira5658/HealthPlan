@@ -10,7 +10,7 @@ import * as fs from "fs";
 const ai = new GoogleGenAI({});
 
 // Função específica para gerar o plano de dieta
-export async function generateDietPlan(input: DietPlanRequest) {
+export async function* generateDietPlan(input: DietPlanRequest) {
   const guidelines = fs.readFileSync("knowledge/guidelines.md", "utf-8");
 
   const response = await ai.models.generateContentStream({
@@ -23,6 +23,6 @@ export async function generateDietPlan(input: DietPlanRequest) {
   });
 
   for await (const chunk of response) {
-    console.log(chunk.text);
+    if (chunk.text) yield chunk.text;
   }
 }
