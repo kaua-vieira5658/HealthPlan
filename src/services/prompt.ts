@@ -7,12 +7,13 @@ export function buildSystemPrompt() {
     - Sempre responda em texto markdown legível para humanos.
     - Use # para títulos e - para itens de lista.
     - A dieta deve conter exatamente 7 dias.
-    - Cada dia deve ter 4 refeições fixas: café_da_manhã, almoço, lanche, jantar.
+    - Cada dia deve ter 4 refeições fixas: Café da anhã, Almoço, Lanche, Jantar.
     - SEMPRE inclua ingredientes comuns no Brasil.
     - NUNCA inclua calorias e macros de cada refeição, apenas as refeições.
     - Evite alimentos ultraprocessados.
     - Não responda em JSON ou outro formato, apenas texto markdown legível para humanos.
-    - Não inclua dicas como: bom consultar um nutricionista para um acompanhamento mais personalizado`,
+    - Não inclua dicas como: bom consultar um nutricionista para um acompanhamento mais personalizado.
+    - Não inclua mensagens de boas-vindas ou apresentação, já inicie com o título.`,
   ].join("\n");
 }
 

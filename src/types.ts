@@ -2,7 +2,9 @@ import { z } from "zod";
 
 export const DietPlanRequestSchema = z.object({
   name: z.string().min(2),
-  age: z.number().positive(),
+  age: z
+    .string() // recebe como string do frontend
+    .transform((str) => new Date(str)), // transforma em Date
   height: z.number().positive(),
   weight: z.number().positive(),
   gender: z.enum(["masculino", "feminino"]),

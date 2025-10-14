@@ -23,6 +23,11 @@ export async function* generateDietPlan(input: DietPlanRequest) {
   });
 
   for await (const chunk of response) {
-    if (chunk.text) yield chunk.text;
+    if (chunk.text) {
+      for (const char of chunk.text) {
+        yield char;
+        await new Promise((r) => setTimeout(r, 10));
+      }
+    }
   }
 }

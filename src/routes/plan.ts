@@ -11,20 +11,21 @@ export async function planRoutes(app: FastifyInstance) {
     reply.raw.setHeader("Cache-Control", "no-cache");
     reply.raw.setHeader("Connection", "keep-alive");
 
-    const parse = DietPlanRequestSchema.safeParse(req.body);
-    if (!parse.success)
-      return reply.status(400).send({
-        error: "ValidationError",
-        details: parse.error.flatten((issue) => issue.message),
-      });
-
     try {
+      const parse = DietPlanRequestSchema.safeParse(req.body);
+      if (!parse.success) {
+        reply.raw.write(
+          `event: error\ndata: ${JSON.stringify(parse.error.format())}\n\n`
+        );
+        return reply.raw.end();
+      }
       for await (const delta of generateDietPlan(parse.data)) {
         reply.raw.write(delta);
       }
 
       reply.raw.end();
     } catch (error: any) {
+      console.log(error);
       req.log.error(error);
       reply.raw.write(`event: error \n ${JSON.stringify(error.message)}`);
       reply.raw.end();
